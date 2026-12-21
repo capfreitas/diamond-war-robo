@@ -6,14 +6,19 @@ código do jogo continua no repositório privado e é baixado na hora, com uma c
 
 ## Como usar
 
-1. Aba **Actions** → **Robô online** → **Run workflow**.
-2. Escolha o formato (lado do Robô × outro lado) e a força, e confirme.
-3. Em uns 30 segundos a sala aparece no jogo em **Salas → Salas abertas**, com o dono **"Robô"**. O código também
-   aparece no resumo da execução.
-4. Entre e toque em **"Estou pronto"**. No 1 × 1 a partida começa na hora; nos times, o Robô começa assim que todos
-   estão prontos (vagas vazias viram robôs do servidor).
+1. Aba **Actions** → **Robô online** → **Run workflow** (no celular dá pelo app do GitHub ou pelo site).
+2. Escolha:
+   - **Sala:** `1x1` = Individual; `AxB` = Time (lado do robô × outro lado, até 3 × 3); `sN` = **Survival** com N
+     lutadores, todos contra todos (de 4 a 10).
+   - **Força** do robô, **minutos de espera** (quanto tempo ele espera alguém entrar; 15 se não mudar) e o **nome**
+     dele na sala (ex.: Alex Rider).
+3. Confirme. Em cerca de 1 minuto a sala aparece no jogo em **Salas → Salas abertas**, com o nome escolhido. O
+   código também aparece no resumo da execução.
+4. Entre e toque em **"Estou pronto"**. No 1 × 1 a partida começa na hora; em Time e Survival o robô começa assim que
+   todos estão prontos (vagas vazias viram robôs do servidor).
 
-O Robô aceita revanche e desliga sozinho quando você sai, se ninguém entrar em 5 minutos, ou depois de 30 minutos.
+O robô aceita revanche e desliga sozinho quando você sai, se ninguém entrar no tempo de espera, ou depois de 30
+minutos. Partidas contra ele não contam no ranking.
 Só quem tem acesso de escrita a este repositório consegue apertar o botão.
 
 ## Configuração (uma vez)

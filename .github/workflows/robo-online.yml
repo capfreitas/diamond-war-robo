@@ -1,6 +1,6 @@
 # Botão "Robô online": liga um jogador automático no servidor do Diamond War (diamond.tapitgo.com.br) para testar as
 # salas online sem outra pessoa. Ele cria uma sala aberta (dono "Robô" ou o nome escolhido), espera você entrar, fica pronto e joga.
-# Desliga sozinho quando você sai, se ninguém entrar em 5 minutos, ou no limite de 30 minutos.
+# Desliga sozinho quando você sai, se ninguém entrar no tempo escolhido (15 minutos, se não mudar), ou no limite de 30 minutos.
 # O código do jogo vem do repositório privado capfreitas/Diamond-War, lido com o segredo DIAMOND_WAR_TOKEN
 # (chave só de leitura); nada do jogo fica guardado aqui.
 name: Robô online
@@ -9,15 +9,20 @@ on:
   workflow_dispatch:
     inputs:
       formato:
-        description: 'Formato da sala (lado do Robô × outro lado; você entra no lado com mais vagas e pode trocar)'
+        description: 'Sala: 1x1 = Individual; AxB = Time (lado do robô × outro lado); sN = Survival com N lutadores (todos contra todos)'
         type: choice
         default: '1x1'
-        options: ['1x1', '1x2', '1x3', '2x1', '2x2', '2x3', '3x1', '3x2', '3x3']
+        options: ['1x1', 's4', 's5', 's6', 's7', 's8', 's9', 's10', '1x2', '1x3', '2x1', '2x2', '2x3', '3x1', '3x2', '3x3']
       nivel:
         description: 'Força do Robô'
         type: choice
         default: 'medio'
         options: ['facil', 'medio', 'dificil']
+      espera:
+        description: 'Minutos esperando alguém entrar antes de desligar'
+        type: choice
+        default: '15'
+        options: ['5', '10', '15', '20', '25']
       apelido:
         description: 'Nome do robô na sala (até 16 letras)'
         type: string
@@ -53,4 +58,4 @@ jobs:
       - name: Robô na sala (o código da sala aparece aqui e no resumo)
         env:
           APELIDO: ${{ inputs.apelido }}
-        run: npm run robo -w server -- --formato "${{ inputs.formato }}" --nivel "${{ inputs.nivel }}" --apelido "$APELIDO"
+        run: npm run robo -w server -- --formato "${{ inputs.formato }}" --nivel "${{ inputs.nivel }}" --apelido "$APELIDO" --espera "${{ inputs.espera }}"

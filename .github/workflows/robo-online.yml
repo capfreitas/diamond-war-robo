@@ -1,0 +1,50 @@
+# Botão "Robô online": liga um jogador automático no servidor do Diamond War (diamond.tapitgo.com.br) para testar as
+# salas online sem outra pessoa. Ele cria uma sala aberta (dono "Robô"), espera você entrar, fica pronto e joga.
+# Desliga sozinho quando você sai, se ninguém entrar em 5 minutos, ou no limite de 30 minutos.
+# O código do jogo vem do repositório privado capfreitas/Diamond-War, lido com o segredo DIAMOND_WAR_TOKEN
+# (chave só de leitura); nada do jogo fica guardado aqui.
+name: Robô online
+
+on:
+  workflow_dispatch:
+    inputs:
+      formato:
+        description: 'Formato da sala (lado do Robô × outro lado; você entra no lado com mais vagas e pode trocar)'
+        type: choice
+        default: '1x1'
+        options: ['1x1', '1x2', '1x3', '2x1', '2x2', '2x3', '3x1', '3x2', '3x3']
+      nivel:
+        description: 'Força do Robô'
+        type: choice
+        default: 'medio'
+        options: ['facil', 'medio', 'dificil']
+
+permissions: {}
+
+jobs:
+  robo:
+    name: Robô na sala ${{ inputs.formato }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Conferir a chave
+        env:
+          TOKEN: ${{ secrets.DIAMOND_WAR_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Falta o segredo DIAMOND_WAR_TOKEN (chave só de leitura do repositório Diamond-War). Veja o README."
+            exit 1
+          fi
+      - name: Baixar o jogo (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: capfreitas/Diamond-War
+          token: ${{ secrets.DIAMOND_WAR_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar o mínimo para o robô
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Robô na sala (o código da sala aparece aqui e no resumo)
+        run: npm run robo -w server -- --formato "${{ inputs.formato }}" --nivel "${{ inputs.nivel }}"

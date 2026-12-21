@@ -1,5 +1,5 @@
 # Botão "Robô online": liga um jogador automático no servidor do Diamond War (diamond.tapitgo.com.br) para testar as
-# salas online sem outra pessoa. Ele cria uma sala aberta (dono "Robô"), espera você entrar, fica pronto e joga.
+# salas online sem outra pessoa. Ele cria uma sala aberta (dono "Robô" ou o nome escolhido), espera você entrar, fica pronto e joga.
 # Desliga sozinho quando você sai, se ninguém entrar em 5 minutos, ou no limite de 30 minutos.
 # O código do jogo vem do repositório privado capfreitas/Diamond-War, lido com o segredo DIAMOND_WAR_TOKEN
 # (chave só de leitura); nada do jogo fica guardado aqui.
@@ -18,6 +18,10 @@ on:
         type: choice
         default: 'medio'
         options: ['facil', 'medio', 'dificil']
+      apelido:
+        description: 'Nome do robô na sala (até 16 letras)'
+        type: string
+        default: 'Robô'
 
 permissions: {}
 
@@ -47,4 +51,6 @@ jobs:
       - name: Instalar o mínimo para o robô
         run: npm ci --omit=dev --no-audit --no-fund
       - name: Robô na sala (o código da sala aparece aqui e no resumo)
-        run: npm run robo -w server -- --formato "${{ inputs.formato }}" --nivel "${{ inputs.nivel }}"
+        env:
+          APELIDO: ${{ inputs.apelido }}
+        run: npm run robo -w server -- --formato "${{ inputs.formato }}" --nivel "${{ inputs.nivel }}" --apelido "$APELIDO"

@@ -14,10 +14,10 @@ on:
         default: 'Time'
         options: ['Individual', 'Time', 'Survival']
       quantos:
-        description: 'Quantos para quantos (Time: lado do robô × outro lado; Survival: o total de lutadores; Individual: ignorado)'
+        description: 'Quantos (Time: 2x2 ou 3x3; Survival: o total de lutadores, de 4 a 10; Individual: ignorado)'
         type: choice
         default: '2x2'
-        options: ['1x1', '1x2', '2x1', '2x2', '1x3', '3x1', '2x3', '3x2', '3x3', '4', '5', '6', '7', '8', '9', '10']
+        options: ['2x2', '3x3', '4', '5', '6', '7', '8', '9', '10']
       robos:
         description: 'Quantos robôs na sala, contando com ele (o resto das vagas é de pessoas; ele começa quando elas estiverem prontas)'
         type: choice

@@ -8,9 +8,9 @@ código do jogo continua no repositório privado e é baixado na hora, com uma c
 
 1. Aba **Actions** → **Robô online** → **Run workflow** (no celular dá pelo app do GitHub ou pelo site).
 2. Escolha:
-   - **Modo de jogo:** Individual (1 contra 1), Time (até 3 × 3) ou Survival (todos contra todos, de 4 a 10).
-   - **Quantos para quantos:** no Time, lado do robô × outro lado (ex.: 2x2); no Survival, o total de lutadores
-     (ex.: 6; se escolher 3x3, vira 6). No Individual não importa.
+   - **Modo de jogo:** Individual (1 contra 1), Time (2 × 2 ou 3 × 3) ou Survival (todos contra todos, de 4 a 10).
+   - **Quantos:** no Time, 2x2 ou 3x3 (os dois times sempre iguais); no Survival, o total de lutadores (4 a 10).
+     No Individual não importa.
    - **Quantos robôs**, contando com ele. Ex.: Survival 6 com 4 robôs = ele começa quando 2 pessoas estiverem prontas
      e o servidor completa as outras 3 vagas com robôs. Com 1, ele espera a sala encher de gente.
    - O **nome** dele (Alex Rider, se não mudar) e a **força** dos robôs.
